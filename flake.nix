@@ -16,6 +16,9 @@
       packages.${system}.default = package;
       nixosModules.default = ./module.nix;
       hanixApps.pxe = {
+        title = "PXE Boot Server";
+        description = "Network boot services for HaNix nodes.";
+        sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         schemaVersion = 1;
         appId = "hanix.pxe";
         instanceId = "pxe";
