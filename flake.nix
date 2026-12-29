@@ -12,12 +12,22 @@
         runtimeInputs = [ pkgs.python3 ];
         text = ''exec python3 ${./server.py} "$@"'';
       };
+      iconPackage = pkgs.runCommand "hanix-pxe-icon" { } ''
+        install -Dm444 ${./assets/hanix-app.svg} "$out/share/hanix/icon.svg"
+      '';
+      lightIconPackage = pkgs.runCommand "hanix-pxe-light-icon" { } ''
+        install -Dm444 ${./assets/hanix-app-light.svg} "$out/share/hanix/icon.svg"
+      '';
     in {
-      packages.${system}.default = package;
+      packages.${system} = { default = package; hanixIcon = iconPackage; hanixIconLight = lightIconPackage; };
       nixosModules.default = ./module.nix;
       hanixApps.pxe = {
         title = "PXE Boot Server";
         description = "Network boot services for HaNix nodes.";
+        icon = "/assets/apps/pxe.svg";
+        lightIcon = "/assets/apps/light/pxe.svg";
+        iconAsset = iconPackage;
+        lightIconAsset = lightIconPackage;
         sourceRevision = if self ? rev then self.rev else if self ? dirtyRev then self.dirtyRev else "uncommitted";
         schemaVersion = 1;
         appId = "hanix.pxe";
@@ -44,6 +54,8 @@
         python3 -m py_compile ${./server.py}
         test -e ${./module.nix}
         test -x ${package}/bin/hanix-pxe
+        test -s ${iconPackage}/share/hanix/icon.svg
+        test -s ${lightIconPackage}/share/hanix/icon.svg
         test -e ${pkgs.ipxe}/ipxe.efi
         test -e ${pkgs.ipxe}/undionly.kpxe
         touch $out

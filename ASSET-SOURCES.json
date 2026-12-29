@@ -1,0 +1,13 @@
+{
+  "appIcons": [
+    {
+      "id": "pxe",
+      "name": "PXE",
+      "source": "Original network boot icon",
+      "license": {
+        "type": "HaNix original custom vector; user project asset"
+      },
+      "modification": "Original mark for generic PXE rather than a fictitious product logo."
+    }
+  ]
+}
